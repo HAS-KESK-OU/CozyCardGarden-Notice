@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f4ec">
+  <title>Before You Play · Cozy Card Garden</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:#f2f4ec;color:#263e30;font:16px/1.65 "DM Sans","Segoe UI",Arial,sans-serif}
+    main{width:min(100%,920px);border:1px solid #dce3d4;border-radius:24px;background:#fffef9;box-shadow:0 18px 65px #263e300a;overflow:hidden}
+    header{padding:32px 38px 25px}
+    .brand{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.04em;color:#63775f}
+    h1{font:400 clamp(32px,4vw,42px)/1.15 "Baskervville",Georgia,serif;letter-spacing:-.025em;margin:0 0 12px}
+    .intro{max-width:620px;margin:0;color:#68756b;font-size:15px}
+    .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0 38px 28px;padding-top:23px;border-top:1px solid #e4e8de}
+    h2{margin:0 0 10px;font-size:16px;line-height:1.4;font-weight:650;color:#304e36}
+    section p{margin:0;color:#647167;font-size:14px;line-height:1.75}
+    section p+p{margin-top:9px}
+    footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,270px);align-items:center;gap:28px;padding:22px 38px;background:#f6f8f0;border-top:1px solid #e4e8de}
+    .contact{margin:0;color:#657163;font-size:13px;line-height:1.7}
+    .contact a{display:block;width:fit-content;color:#345b3c;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+    button{width:100%;min-height:52px;padding:13px 24px;border:1px solid #3e6245;border-radius:12px;background:#3e6245;color:#fffef9;font:inherit;font-weight:600;cursor:pointer}
+    button:hover{background:#315238}
+    button:focus-visible,a:focus-visible{outline:3px solid #aec39e;outline-offset:4px}
+    button:disabled{opacity:.72;cursor:default}
+    #status{grid-column:1/-1;margin:0;color:#50624e;font-size:13px;line-height:1.6}
+    #status:empty{display:none}
+    @media(max-width:640px){header{padding:27px 25px 22px}.items{grid-template-columns:1fr;gap:21px;margin:0 25px 25px;padding-top:22px}h2{margin-bottom:6px}footer{grid-template-columns:1fr;gap:18px;padding:22px 25px}.contact a{display:inline}#status{grid-column:auto}}
+    @media(min-width:641px) and (max-height:520px){body{padding:16px 22px}header{padding:22px 28px 18px}.brand{margin-bottom:6px}h1{font-size:32px}.items{margin:0 28px 20px;padding-top:18px;gap:18px}section p{font-size:13px;line-height:1.65}footer{padding:17px 28px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">Cozy Card Garden</p>
+      <h1>Before you play</h1>
+      <p class="intro">Take a moment to understand how your progress and app information are handled.</p>
+    </header>
+    <div class="items">
+      <section>
+        <h2>Your progress</h2>
+        <p>Your gardens, game progress and preferences are saved on this device so you can pick up where you left off.</p>
+        <p>Clearing app data or changing devices may remove these local records.</p>
+      </section>
+      <section>
+        <h2>Installation &amp; ad measurement</h2>
+        <p>We use your Google advertising ID, when available, and installation referral data to understand how you found the game.</p>
+        <p>Adjust helps us measure and analyse the effectiveness of our advertising campaigns.</p>
+      </section>
+      <section>
+        <h2>Your data &amp; choices</h2>
+        <p>You can remove local game data through your device settings. This also resets your saved acknowledgement.</p>
+        <p>For privacy questions or requests about your information, please contact support below.</p>
+      </section>
+    </div>
+    <footer>
+      <p class="contact">Privacy questions or data requests<br>
+        <a href="mailto:Visitorlog014@gmail.com">Visitorlog014@gmail.com</a>
+      </p>
+      <button id="understood" type="button">I Understand</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var button = document.getElementById('understood');
+      var status = document.getElementById('status');
+      button.addEventListener('click', function () {
+        if (button.disabled) return;
+        var bridge = window.android;
+        if (!bridge || typeof bridge.acknowledgeNotice !== 'function') {
+          status.textContent = 'Please open this page inside the game to continue to the lobby.';
+          return;
+        }
+        button.disabled = true;
+        try {
+          if (bridge.acknowledgeNotice() !== true) throw new Error('not_saved');
+          status.textContent = 'Opening the game lobby…';
+        } catch (error) {
+          button.disabled = false;
+          status.textContent = 'Your acknowledgement could not be saved. Please try again.';
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
